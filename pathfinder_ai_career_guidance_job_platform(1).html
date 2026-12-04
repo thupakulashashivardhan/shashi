@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFinder AI — Accelerate Your Career with AI Precision</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        },
+                        accent: {
+                            emerald: '#10b981',
+                            violet: '#8b5cf6',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities & Subtle Glassmorphism */
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-nav {
+            background: rgba(9, 13, 22, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.25) 0%, rgba(139, 92, 246, 0.12) 35%, rgba(9, 13, 22, 0) 70%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 45%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .circular-chart {
+            transform: rotate(-90deg);
+        }
+        .circle-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 3.2;
+        }
+        .circle-progress {
+            fill: none;
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            transition: stroke-dasharray 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- 1. HEADER / NAVIGATION -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass text-white text-lg"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-tight text-white">
+                        PathFinder <span class="text-indigo-400">AI</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#features" class="hover:text-white transition-colors">Features</a>
+                    <a href="#ai-suite" class="hover:text-white transition-colors flex items-center gap-1.5">
+                        AI Tools <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 rounded-full border border-emerald-500/30">Live</span>
+                    </a>
+                    <a href="#explorer" class="hover:text-white transition-colors">Career Explorer</a>
+                    <a href="#stories" class="hover:text-white transition-colors">Success Stories</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="scrollToSuite('roadmap')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition-all active:scale-95">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                        Try AI Coach
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#features" class="block px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white font-medium">Features</a>
+            <a href="#ai-suite" class="block px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white font-medium">AI Career Suite</a>
+            <a href="#explorer" class="block px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white font-medium">Career Explorer</a>
+            <a href="#stories" class="block px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white font-medium">Success Stories</a>
+            <div class="pt-2">
+                <button onclick="scrollToSuite('roadmap'); toggleMobileMenu();" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold shadow-lg">
+                    Get Started Free
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative pt-28 pb-20 md:pt-36 md:pb-28 hero-glow overflow-hidden">
+        <!-- Decorative Grid Background -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Top Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs sm:text-sm font-medium mb-8">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>Powered by Next-Gen Labor Market Intelligence</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.12]">
+                Accelerate Your Career with <span class="gradient-text">AI Precision</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="mt-6 text-base sm:text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Unlock personalized learning roadmaps, optimize your resume for ATS algorithms, and master high-stakes interviews with real-time AI coaching tailored to your dream role.
+            </p>
+
+            <!-- Interactive Quick-Start Input Bar -->
+            <div class="mt-10 max-w-2xl mx-auto">
+                <form id="hero-quickstart-form" class="p-2 rounded-2xl glass-card shadow-2xl shadow-indigo-950/50 flex flex-col sm:flex-row gap-2 border border-indigo-500/30 focus-within:border-indigo-400 transition-all">
+                    <div class="flex-1 flex items-center px-3 py-2">
+                        <i class="fa-solid fa-sparkles text-indigo-400 mr-3"></i>
+                        <input 
+                            type="text" 
+                            id="hero-role-input" 
+                            placeholder="Enter your dream job (e.g., AI Product Manager, Full-Stack Dev)..." 
+                            class="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base focus:outline-none"
+                        >
+                    </div>
+                    <button type="submit" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-2 whitespace-nowrap active:scale-95">
+                        <span>Generate Career Plan</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </form>
+
+                <!-- Quick Suggestions -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
+                    <span>Popular targets:</span>
+                    <button type="button" onclick="quickFillHero('AI Solutions Architect')" class="px-3 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition">AI Solutions Architect</button>
+                    <button type="button" onclick="quickFillHero('Senior Product Manager')" class="px-3 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition">Senior Product Manager</button>
+                    <button type="button" onclick="quickFillHero('Staff Data Scientist')" class="px-3 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition">Staff Data Scientist</button>
+                </div>
+            </div>
+
+            <!-- Trust Metrics Strip -->
+            <div id="features" class="mt-16 pt-10 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/60">
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-white">94%</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Interview Callback Lift</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/60">
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">+$34k</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Avg. Salary Increase</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/60">
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-indigo-400">120k+</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Career Roadmaps Built</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-900/40 border border-slate-800/60">
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-violet-400">4.9/5</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">User Coaching Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE AI CAREER SUITE -->
+    <section id="ai-suite" class="py-16 md:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-indigo-400 font-semibold text-sm tracking-wider uppercase">Interactive AI Workspace</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Your All-in-One AI Career Copilot</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Test our three core intelligence engines live right now. Switch between modules below to map your path, audit your resume, or practice interviews.</p>
+            </div>
+
+            <!-- Suite Tab Navigation -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8">
+                <button onclick="switchSuiteTab('roadmap')" id="tab-btn-roadmap" class="suite-tab-btn flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-semibold text-sm transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-500">
+                    <i class="fa-solid fa-route"></i>
+                    <span>1. AI Career Roadmap</span>
+                </button>
+                <button onclick="switchSuiteTab('resume')" id="tab-btn-resume" class="suite-tab-btn flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-semibold text-sm transition-all bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                    <span>2. Resume & Skill Gap</span>
+                </button>
+                <button onclick="switchSuiteTab('interview')" id="tab-btn-interview" class="suite-tab-btn flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-semibold text-sm transition-all bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <span>3. Mock Interview AI</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: AI CAREER ROADMAP GENERATOR -->
+            <div id="suite-panel-roadmap" class="suite-panel glass-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-slate-800">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Control Form -->
+                    <div class="lg:col-span-4 space-y-5 bg-slate-900/70 p-6 rounded-2xl border border-slate-800/80">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg text-white">Configure Your Path</h3>
+                            <span class="px-2.5 py-1 text-xs rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">GPT-Career Engine</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Current Role / Background</label>
+                            <input type="text" id="rm-current" value="Frontend Developer (React, JS)" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-white text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Target Dream Role</label>
+                            <input type="text" id="rm-target" value="AI Solutions Architect" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-white text-sm focus:border-indigo-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Experience Level</label>
+                            <select id="rm-level" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-white text-sm focus:border-indigo-500 focus:outline-none">
+                                <option value="Entry / Career Switcher">Entry Level / Career Switcher</option>
+                                <option value="Mid-Level (2-5 yrs)" selected>Mid-Level (2–5 Years)</option>
+                                <option value="Senior / Lead (5+ yrs)">Senior / Lead (5+ Years)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Weekly Study Pace</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="selectPace(this, '5 hrs/wk')" class="pace-btn py-2 rounded-xl text-xs font-medium bg-slate-950 border border-slate-700 text-slate-300">5 hrs/wk</button>
+                                <button type="button" onclick="selectPace(this, '10 hrs/wk')" class="pace-btn py-2 rounded-xl text-xs font-medium bg-indigo-600/20 border border-indigo-500 text-indigo-300">10 hrs/wk</button>
+                                <button type="button" onclick="selectPace(this, '20 hrs/wk')" class="pace-btn py-2 rounded-xl text-xs font-medium bg-slate-950 border border-slate-700 text-slate-300">20 hrs/wk</button>
+                            </div>
+                        </div>
+
+                        <button onclick="generateRoadmap()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Generate Roadmap</span>
+                        </button>
+                    </div>
+
+                    <!-- Right Dynamic Timeline Output -->
+                    <div class="lg:col-span-8">
+                        <!-- Summary Header Bar -->
+                        <div id="rm-summary-bar" class="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-indigo-950/60 via-slate-900/90 to-emerald-950/40 border border-indigo-500/25 mb-6">
+                            <div>
+                                <div class="text-xs text-indigo-300 font-semibold uppercase tracking-wider">Personalized Transition Blueprint</div>
+                                <h4 id="rm-output-title" class="font-display text-xl font-bold text-white mt-0.5">Frontend Developer → AI Solutions Architect</h4>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="text-right">
+                                    <div class="text-xs text-slate-400">Est. Timeline</div>
+                                    <div id="rm-est-time" class="font-bold text-white text-sm">16 Weeks</div>
+                                </div>
+                                <div class="h-8 w-px bg-slate-700"></div>
+                                <div class="text-right">
+                                    <div class="text-xs text-slate-400">Target Compensation</div>
+                                    <div id="rm-est-salary" class="font-bold text-emerald-400 text-sm">$165k – $215k</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Milestones Container -->
+                        <div id="rm-milestones-container" class="space-y-4 relative before:absolute before:inset-y-4 before:left-6 before:w-0.5 before:bg-gradient-to-b before:from-indigo-500 before:via-violet-500 before:to-emerald-500">
+                            <!-- Populated via JS on load -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: SMART RESUME & SKILL GAP ANALYZER -->
+            <div id="suite-panel-resume" class="suite-panel hidden glass-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white">ATS Resume & Skill Gap Scanner</h3>
+                        <p class="text-sm text-slate-400">Compare your resume against any job description to uncover keyword gaps and optimization wins.</p>
+                    </div>
+                    <button onclick="loadSampleResumeData()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold border border-slate-700 transition flex items-center gap-2">
+                        <i class="fa-solid fa-file-import"></i>
+                        Load Sample Data
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Inputs -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">1. Paste Your Resume Snippet</label>
+                            <textarea id="resume-input" rows="5" placeholder="Paste your work experience, skills, and summary here..." class="w-full p-4 rounded-2xl bg-slate-950/90 border border-slate-700/80 text-slate-200 text-sm focus:border-indigo-500 focus:outline-none resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">2. Paste Target Job Description</label>
+                            <textarea id="jd-input" rows="5" placeholder="Paste the target role requirements and responsibilities..." class="w-full p-4 rounded-2xl bg-slate-950/90 border border-slate-700/80 text-slate-200 text-sm focus:border-indigo-500 focus:outline-none resize-none"></textarea>
+                        </div>
+                        <button onclick="analyzeResumeMatch()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            <span>Analyze Match Score</span>
+                        </button>
+                    </div>
+
+                    <!-- Results Dashboard -->
+                    <div class="lg:col-span-6 bg-slate-900/75 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-6 pb-6 border-b border-slate-800">
+                                <!-- Animated Circular Progress SVG -->
+                                <div class="relative w-24 h-24 shrink-0">
+                                    <svg viewBox="0 0 36 36" class="circular-chart w-full h-full">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path id="resume-score-circle" class="circle-progress stroke-emerald-400" stroke-dasharray="82, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                        <span id="resume-score-text" class="font-display font-bold text-xl text-white">82%</span>
+                                        <span class="text-[10px] uppercase tracking-wider text-slate-400">Match</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span id="resume-verdict-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-1">Strong Contender</span>
+                                    <h4 id="resume-verdict-title" class="font-display font-bold text-lg text-white">High ATS Alignment Detected</h4>
+                                    <p id="resume-verdict-desc" class="text-xs text-slate-400 mt-1">Your core engineering stack matches well. Adding 3 missing cloud/AI keywords can push you above 92%.</p>
+                                </div>
+                            </div>
+
+                            <!-- Keywords Grid -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
+                                <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                                    <div class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5 mb-2.5">
+                                        <i class="fa-solid fa-circle-check"></i> Matched Skills
+                                    </div>
+                                    <div id="matched-skills-list" class="flex flex-wrap gap-1.5">
+                                        <!-- Populated via JS -->
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                                    <div class="text-xs font-semibold text-amber-400 flex items-center gap-1.5 mb-2.5">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Missing Keywords
+                                    </div>
+                                    <div id="missing-skills-list" class="flex flex-wrap gap-1.5">
+                                        <!-- Populated via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actionable AI Tips -->
+                        <div class="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/25">
+                            <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-lightbulb text-amber-400"></i> AI Optimization Recommendations
+                            </div>
+                            <ul id="resume-tips-list" class="space-y-1.5 text-xs text-slate-300 list-disc list-inside">
+                                <!-- Populated via JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: AI MOCK INTERVIEW SIMULATOR -->
+            <div id="suite-panel-interview" class="suite-panel hidden glass-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-slate-800">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left: Question & Answer Area -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <label class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Select Target Role</label>
+                                <select id="interview-role-select" onchange="loadInterviewQuestion(true)" class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-medium focus:border-indigo-500 focus:outline-none">
+                                    <option value="Software Engineer">Software Engineer</option>
+                                    <option value="Product Manager">Product Manager</option>
+                                    <option value="Data Analyst">Data Analyst</option>
+                                    <option value="UX Designer">UX Designer</option>
+                                </select>
+                            </div>
+                            <button onclick="loadInterviewQuestion(true)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center gap-2">
+                                <i class="fa-solid fa-shuffle text-indigo-400"></i>
+                                Next Question
+                            </button>
+                        </div>
+
+                        <!-- AI Interviewer Prompt Box -->
+                        <div class="p-5 rounded-2xl bg-gradient-to-br from-indigo-950/70 to-slate-900 border border-indigo-500/30">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-robot"></i>
+                                </span>
+                                <span id="interview-q-type" class="text-xs font-bold uppercase tracking-wider text-indigo-300">Behavioral • STAR Framework</span>
+                            </div>
+                            <p id="interview-question-text" class="text-base sm:text-lg font-medium text-white leading-relaxed">
+                                "Tell me about a time you had to make a critical architectural decision under a tight deadline with incomplete information."
+                            </p>
+                        </div>
+
+                        <!-- User Response Box -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Your Response</label>
+                                <button type="button" onclick="fillSampleInterviewAnswer()" class="text-xs text-indigo-400 hover:text-indigo-300 underline">Insert Sample Draft</button>
+                            </div>
+                            <textarea id="interview-answer-input" rows="5" placeholder="Structure your answer using Situation, Task, Action, and quantifiable Result..." class="w-full p-4 rounded-2xl bg-slate-950/90 border border-slate-700/80 text-slate-200 text-sm focus:border-indigo-500 focus:outline-none resize-none"></textarea>
+                        </div>
+
+                        <button onclick="evaluateInterviewAnswer()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-violet-600/25 transition-all flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>Evaluate My Answer with AI</span>
+                        </button>
+                    </div>
+
+                    <!-- Right: AI Coaching Scorecard -->
+                    <div class="lg:col-span-5 bg-slate-900/75 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-display font-bold text-lg text-white">AI Coaching Feedback</h4>
+                                <span id="interview-overall-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Ready to Score</span>
+                            </div>
+
+                            <!-- 3 Score Bars -->
+                            <div class="space-y-3.5">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-300 font-medium">Clarity & Structure</span>
+                                        <span id="score-clarity-val" class="text-indigo-400 font-bold">88/100</span>
+                                    </div>
+                                    <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                                        <div id="score-clarity-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-700" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-300 font-medium">Quantifiable Impact</span>
+                                        <span id="score-impact-val" class="text-emerald-400 font-bold">84/100</span>
+                                    </div>
+                                    <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                                        <div id="score-impact-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: 84%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-slate-300 font-medium">STAR Method Alignment</span>
+                                        <span id="score-star-val" class="text-violet-400 font-bold">91/100</span>
+                                    </div>
+                                    <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                                        <div id="score-star-bar" class="h-full bg-violet-500 rounded-full transition-all duration-700" style="width: 91%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Critique Box -->
+                            <div class="mt-5 p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                                <div class="text-xs font-semibold text-amber-400 mb-1.5"><i class="fa-solid fa-comment-dots mr-1.5"></i>Coach's Critique</div>
+                                <p id="interview-critique-text" class="text-xs text-slate-300 leading-relaxed">
+                                    Type your response and click "Evaluate My Answer" to receive personalized feedback on pacing, metrics, and executive presence.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Sample Strong Answer -->
+                        <div class="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/25">
+                            <div class="text-xs font-semibold text-emerald-400 mb-1.5"><i class="fa-solid fa-award mr-1.5"></i>Sample 95+ Score Response</div>
+                            <p id="interview-sample-answer" class="text-xs text-slate-300 leading-relaxed italic">
+                                "At my previous company, our checkout latency spiked 40% before Black Friday (Situation). I led a 3-engineer task force to evaluate caching vs. query refactoring in 48 hours (Task/Action), cutting p99 latency by 62% and protecting $1.2M in holiday revenue (Result)."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ROLE & SALARY EXPLORER -->
+    <section id="explorer" class="py-16 md:py-24 bg-slate-950/60 border-y border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-emerald-400 font-semibold text-sm tracking-wider uppercase">Live Market Intelligence</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">High-Growth AI-Resilient Careers</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-2xl">Explore compensation benchmarks, 5-year demand trajectories, and core skills for top roles.</p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterCareers('all', this)" class="career-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-md">All Roles</button>
+                    <button onclick="filterCareers('ai', this)" class="career-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">AI & Data</button>
+                    <button onclick="filterCareers('engineering', this)" class="career-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Engineering</button>
+                    <button onclick="filterCareers('product', this)" class="career-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Product & Design</button>
+                </div>
+            </div>
+
+            <!-- Careers Grid -->
+            <div id="careers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TESTIMONIALS / SUCCESS STORIES -->
+    <section id="stories" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-violet-400 font-semibold text-sm tracking-wider uppercase">Proven Outcomes</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Real Professionals, Real Leaps</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">See how ambitious builders used PathFinder AI to pivot industries and negotiate top-band offers.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between border border-slate-800 hover:border-indigo-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex text-amber-400 text-xs gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">+$42k Offer</span>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            "The AI Roadmap broke down my transition from Marketing Analyst to Product Manager into 12 weekly sprints. The mock interview simulator caught my weak metrics before my final loop."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center font-bold text-white text-sm">
+                            MR
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm">Maya Rodriguez</div>
+                            <div class="text-xs text-slate-400">Product Manager • FinTech</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between border border-slate-800 hover:border-indigo-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex text-amber-400 text-xs gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">4 Interviews in 2 Wks</span>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            "I was getting zero callbacks despite 4 years of backend experience. PathFinder's Skill Gap Scanner showed I was missing LLM orchestration and RAG keywords. Landed my dream AI Eng role!"
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 flex items-center justify-center font-bold text-white text-sm">
+                            AK
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm">Arjun Kapoor</div>
+                            <div class="text-xs text-slate-400">Applied AI Engineer • Cloud SaaS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between border border-slate-800 hover:border-indigo-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex text-amber-400 text-xs gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/25">Senior Promotion</span>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            "Used the Career Explorer and Roadmap Generator to map out the exact system design and leadership milestones needed for Staff Designer. Worth every minute."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-violet-500 to-fuchsia-500 flex items-center justify-center font-bold text-white text-sm">
+                            SC
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm">Sarah Chen</div>
+                            <div class="text-xs text-slate-400">Staff Product Designer • Enterprise</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
+                <!-- Brand Col -->
+                <div class="lg:col-span-5 space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-compass text-white text-base"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl text-white">PathFinder <span class="text-indigo-400">AI</span></span>
+                    </a>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Empowering the modern workforce with real-time skill intelligence, personalized learning roadmaps, and AI interview coaching.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#" aria-label="Twitter" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Cols -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-semibold text-white text-sm">AI Platform</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><button onclick="scrollToSuite('roadmap')" class="hover:text-indigo-400 transition">Career Roadmap Generator</button></li>
+                        <li><button onclick="scrollToSuite('resume')" class="hover:text-indigo-400 transition">Resume & Skill Gap Scanner</button></li>
+                        <li><button onclick="scrollToSuite('interview')" class="hover:text-indigo-400 transition">AI Mock Interviewer</button></li>
+                        <li><a href="#explorer" class="hover:text-indigo-400 transition">Salary & Role Explorer</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Col -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-semibold text-white text-sm">Weekly Career & AI Market Digest</h4>
+                    <p class="text-xs text-slate-400">Get emerging role alerts, salary trends, and interview playbooks every Tuesday.</p>
+                    <form id="newsletter-form" class="flex gap-2 pt-1">
+                        <input type="email" id="newsletter-email" required placeholder="you@domain.com" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 PathFinder AI Inc. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-slate-300 transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-300 transition">Terms of Service</a>
+                    <a href="#" class="hover:text-slate-300 transition">AI Ethics</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE APPLICATION LOGIC -->
+    <script>
+        // --- 1. TOAST NOTIFICATION SYSTEM (No alert() used) ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-slate-900 border-emerald-500/50 text-emerald-300',
+                info: 'bg-slate-900 border-indigo-500/50 text-indigo-300',
+                warning: 'bg-slate-900 border-amber-500/50 text-amber-300'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                info: 'fa-sparkles text-indigo-400',
+                warning: 'fa-circle-exclamation text-amber-400'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type]}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // --- 2. NAVIGATION & HERO QUICK-START ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        function scrollToSuite(tabName) {
+            switchSuiteTab(tabName);
+            document.getElementById('ai-suite').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function quickFillHero(role) {
+            document.getElementById('hero-role-input').value = role;
+        }
+
+        document.getElementById('hero-quickstart-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const val = document.getElementById('hero-role-input').value.trim();
+            if (val) {
+                document.getElementById('rm-target').value = val;
+            }
+            scrollToSuite('roadmap');
+            generateRoadmap();
+        });
+
+        // --- 3. SUITE TAB SWITCHER ---
+        function switchSuiteTab(tabKey) {
+            // Hide all panels
+            document.querySelectorAll('.suite-panel').forEach(panel => panel.classList.add('hidden'));
+            // Reset all buttons
+            document.querySelectorAll('.suite-tab-btn').forEach(btn => {
+                btn.className = 'suite-tab-btn flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-semibold text-sm transition-all bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800';
+            });
+            // Activate target panel & button
+            document.getElementById(`suite-panel-${tabKey}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabKey}`);
+            activeBtn.className = 'suite-tab-btn flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-semibold text-sm transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-500';
+        }
+
+        // --- 4. TAB 1: AI CAREER ROADMAP GENERATOR ---
+        let selectedPace = '10 hrs/wk';
+        function selectPace(btn, pace) {
+            selectedPace = pace;
+            document.querySelectorAll('.pace-btn').forEach(b => {
+                b.className = 'pace-btn py-2 rounded-xl text-xs font-medium bg-slate-950 border border-slate-700 text-slate-300';
+            });
+            btn.className = 'pace-btn py-2 rounded-xl text-xs font-medium bg-indigo-600/20 border border-indigo-500 text-indigo-300';
+        }
+
+        const roadmapTemplates = {
+            default: {
+                salary: '$145k – $195k',
+                weeks: 16,
+                steps: [
+                    {
+                        phase: 'Phase 1 • Weeks 1–4',
+                        title: 'Core Foundations & Modern Tooling',
+                        skills: ['System Architecture', 'Python / TypeScript', 'API Design', 'Cloud Fundamentals'],
+                        project: 'Build and deploy a production-ready microservice with automated CI/CD & telemetry.'
+                    },
+                    {
+                        phase: 'Phase 2 • Weeks 5–9',
+                        title: 'AI Integration & Domain Specialization',
+                        skills: ['LLM Orchestration', 'Vector Databases', 'Evaluation Pipelines', 'Data Modeling'],
+                        project: 'Create an end-to-end RAG knowledge assistant with latency benchmarking.'
+                    },
+                    {
+                        phase: 'Phase 3 • Weeks 10–13',
+                        title: 'Scale, Security & Cross-Functional Leadership',
+                        skills: ['Distributed Systems', 'Cost Optimization', 'Stakeholder Alignment', 'Technical Specs'],
+                        project: 'Author an architecture RFC and optimize throughput under simulated 10k RPS load.'
+                    },
+                    {
+                        phase: 'Phase 4 • Weeks 14–16',
+                        title: 'Portfolio Polish & Executive Interview Prep',
+                        skills: ['Case Study Storytelling', 'System Design Loops', 'Offer Negotiation'],
+                        project: 'Publish 2 deep-dive technical case studies and complete 5 AI mock interviews.'
+                    }
+                ]
+            },
+            product: {
+                salary: '$155k – $210k',
+                weeks: 14,
+                steps: [
+                    {
+                        phase: 'Phase 1 • Weeks 1–3',
+                        title: 'Product Discovery & Customer Empathy',
+                        skills: ['User Interviews', 'Jobs-to-be-Done', 'Market Sizing', 'Competitive Teardowns'],
+                        project: 'Conduct 10 user discovery interviews and synthesize an opportunity solution tree.'
+                    },
+                    {
+                        phase: 'Phase 2 • Weeks 4–7',
+                        title: 'Data-Driven Prioritization & AI Product Sense',
+                        skills: ['SQL & Cohort Analytics', 'A/B Testing', 'AI Feature Scoping', 'PRDs'],
+                        project: 'Write a comprehensive PRD for an AI workflow feature with success metrics & guardrails.'
+                    },
+                    {
+                        phase: 'Phase 3 • Weeks 8–11',
+                        title: 'Go-To-Market & Cross-Functional Execution',
+                        skills: ['Agile Roadmapping', 'Pricing & Packaging', 'Design Sprints', 'Executive Comms'],
+                        project: 'Launch a functional interactive prototype and present a GTM launch brief.'
+                    },
+                    {
+                        phase: 'Phase 4 • Weeks 12–14',
+                        title: 'PM Loop Mastery & Leadership Presence',
+                        skills: ['Product Sense Cases', 'Metrics & Execution', 'Behavioral STAR Stories'],
+                        project: 'Complete 6 simulated PM product sense & analytical interviews.'
+                    }
+                ]
+            }
+        };
+
+        function generateRoadmap() {
+            const current = document.getElementById('rm-current').value.trim() || 'Current Role';
+            const target = document.getElementById('rm-target').value.trim() || 'AI Solutions Architect';
+            const level = document.getElementById('rm-level').value;
+
+            const isProduct = /product|manager|pm|design|ux/i.test(target);
+            const template = isProduct ? roadmapTemplates.product : roadmapTemplates.default;
+
+            // Adjust weeks dynamically based on pace
+            let paceMultiplier = selectedPace === '20 hrs/wk' ? 0.75 : selectedPace === '5 hrs/wk' ? 1.4 : 1;
+            const adjustedWeeks = Math.round(template.weeks * paceMultiplier);
+
+            document.getElementById('rm-output-title').textContent = `${current} → ${target}`;
+            document.getElementById('rm-est-time').textContent = `${adjustedWeeks} Weeks (${selectedPace})`;
+            document.getElementById('rm-est-salary').textContent = level.includes('Senior') ? '$185k – $245k' : template.salary;
+
+            const container = document.getElementById('rm-milestones-container');
+            container.innerHTML = template.steps.map((step, idx) => `
+                <div class="relative pl-14 group">
+                    <div class="absolute left-3.5 top-5 w-5 h-5 rounded-full bg-slate-950 border-2 border-indigo-400 flex items-center justify-center text-[10px] font-bold text-indigo-300 group-hover:scale-110 group-hover:border-emerald-400 transition">
+                        ${idx + 1}
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">${step.phase}</span>
+                            <span class="text-[11px] text-slate-400 bg-slate-950 px-2.5 py-0.5 rounded-md border border-slate-800">Milestone ${idx + 1}/4</span>
+                        </div>
+                        <h5 class="font-display font-bold text-base sm:text-lg text-white">${step.title}</h5>
+                        <div class="flex flex-wrap gap-1.5 my-3">
+                            ${step.skills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-xs font-medium">${s}</span>`).join('')}
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 text-xs text-slate-300 flex items-start gap-2">
+                            <i class="fa-solid fa-hammer text-emerald-400 mt-0.5"></i>
+                            <span><strong class="text-white">Capstone Build:</strong> ${step.project}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            showToast(`Generated tailored roadmap for ${target}!`, 'success');
+        }
+
+        // --- 5. TAB 2: SMART RESUME & SKILL GAP ANALYZER ---
+        function loadSampleResumeData() {
+            document.getElementById('resume-input').value =
+                "Senior Software Engineer with 5 years of experience building scalable web applications using React, TypeScript, Node.js, PostgreSQL, and AWS. Led a squad of 4 engineers to improve API response times by 38% and launched customer analytics dashboards.";
+            document.getElementById('jd-input').value =
+                "We are hiring a Staff Full-Stack AI Engineer to build intelligent SaaS workflows. Required skills: React, TypeScript, Node.js, Python, LLM orchestration (LangChain/LlamaIndex), Vector Databases (Pinecone/pgvector), RAG pipelines, AWS, and Docker.";
+            analyzeResumeMatch();
+        }
+
+        function analyzeResumeMatch() {
+            const resumeText = document.getElementById('resume-input').value.toLowerCase();
+            const jdText = document.getElementById('jd-input').value.toLowerCase();
+
+            if (!resumeText.trim() || !jdText.trim()) {
+                showToast('Please paste both your resume and target job description.', 'warning');
+                return;
+            }
+
+            // Keyword dictionary to scan dynamically
+            const skillCatalog = [
+                'React', 'TypeScript', 'Node.js', 'Python', 'AWS', 'Docker', 'Kubernetes',
+                'PostgreSQL', 'SQL', 'LLM', 'RAG', 'Vector Databases', 'LangChain',
+                'GraphQL', 'CI/CD', 'System Design', 'Product Strategy', 'Agile', 'A/B Testing', 'Figma'
+            ];
+
+            const jdSkills = skillCatalog.filter(skill => jdText.includes(skill.toLowerCase()));
+            const targetPool = jdSkills.length > 0 ? jdSkills : ['React', 'TypeScript', 'Python', 'LLM', 'AWS', 'Docker'];
+
+            const matched = targetPool.filter(skill => resumeText.includes(skill.toLowerCase()));
+            const missing = targetPool.filter(skill => !resumeText.includes(skill.toLowerCase()));
+
+            const rawRatio = matched.length / targetPool.length;
+            const score = Math.min(98, Math.max(42, Math.round(rawRatio * 85 + 13)));
+
+            // Update Circular Progress
+            const circle = document.getElementById('resume-score-circle');
+            circle.setAttribute('stroke-dasharray', `${score}, 100`);
+            circle.className = `circle-progress ${score >= 75 ? 'stroke-emerald-400' : score >= 55 ? 'stroke-amber-400' : 'stroke-rose-400'}`;
+            document.getElementById('resume-score-text').textContent = `${score}%`;
+
+            // Update Verdict
+            const badge = document.getElementById('resume-verdict-badge');
+            const title = document.getElementById('resume-verdict-title');
+            const desc = document.getElementById('resume-verdict-desc');
+
+            if (score >= 75) {
+                badge.textContent = 'Strong Contender';
+                badge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-1';
+                title.textContent = 'High ATS Alignment Detected';
+                desc.textContent = 'Your profile covers the core requirements. Addressing the missing keywords below will maximize recruiter callbacks.';
+            } else {
+                badge.textContent = 'Moderate Match';
+                badge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-1';
+                title.textContent = 'Skill Gap Optimization Needed';
+                desc.textContent = 'Several high-priority keywords from the job description are absent in your resume text.';
+            }
+
+            // Render Badges
+            document.getElementById('matched-skills-list').innerHTML = matched.length
+                ? matched.map(s => `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 text-xs">${s}</span>`).join('')
+                : `<span class="text-xs text-slate-500">No direct keyword matches found</span>`;
+
+            document.getElementById('missing-skills-list').innerHTML = missing.length
+                ? missing.map(s => `<span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/25 text-xs">+ ${s}</span>`).join('')
+                : `<span class="text-xs text-emerald-400">Zero critical gaps!</span>`;
+
+            // Render Actionable Tips
+            const tips = [
+                missing.length ? `Weave <strong>${missing.slice(0, 3).join(', ')}</strong> into your top experience bullet points with measurable outcomes.` : 'Your keyword coverage is comprehensive—focus on quantifying leadership scope.',
+                'Start every bullet with a high-impact action verb (Architected, Spearheaded, Reduced) followed by a % or $ metric.',
+                'Mirror the exact job title phrasing in your 3-line executive summary at the top of your resume.'
+            ];
+            document.getElementById('resume-tips-list').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+
+            showToast('Resume & Skill Gap analysis complete!', 'success');
+        }
+
+        // --- 6. TAB 3: AI MOCK INTERVIEW SIMULATOR ---
+        const interviewBank = {
+            'Software Engineer': [
+                {
+                    type: 'System Design & Leadership • STAR',
+                    q: 'Tell me about a time you had to make a critical architectural decision under a tight deadline with incomplete information.',
+                    draft: 'At my previous SaaS company, our checkout API latency spiked 45% two weeks before a major launch. I had to choose between rewriting the service or introducing a Redis read-through cache. I benchmarked both options in 24 hours, implemented the cache with fallback invalidation, and reduced p99 latency by 62% while preventing $400k in lost conversions.',
+                    sample: 'At my previous company, checkout latency spiked 40% before Black Friday (Situation). I led a 3-engineer task force to benchmark caching vs. query refactoring in 48 hours (Task/Action), cutting p99 latency by 62% and protecting $1.2M in holiday revenue (Result).'
+                },
+                {
+                    type: 'Debugging & Ownership • Technical',
+                    q: 'Describe the most challenging production incident you diagnosed. How did you prevent it from recurring?',
+                    draft: 'We faced intermittent memory leaks in our Node.js worker cluster during peak traffic. I captured heap snapshots in staging, traced the leak to unclosed event listeners in a third-party webhook SDK, patched the lifecycle cleanup, and added automated memory-threshold alerts.',
+                    sample: 'During peak traffic, our worker nodes crashed every 6 hours due to OOM errors (Situation). I isolated an unclosed stream listener via heap profiling, shipped a patch within 3 hours, and instituted automated load-testing gates that eliminated OOM incidents for 12+ months (Result).'
+                }
+            ],
+            'Product Manager': [
+                {
+                    type: 'Product Strategy & Trade-offs • STAR',
+                    q: 'Tell me about a time you said "no" to a high-priority stakeholder feature request. How did you align the team?',
+                    draft: 'Our enterprise sales lead pushed hard for a custom reporting builder right before Q3. Using cohort retention data, I showed that 78% of churn stemmed from slow onboarding instead. I proposed a 2-week self-serve onboarding flow first, which lifted activation by 24%, and scheduled the reporting MVP for Q4.',
+                    sample: 'Sales requested a bespoke reporting tool mid-quarter (Situation). I analyzed churn cohorts showing onboarding friction caused 78% of drop-offs, aligned leadership around a 2-week onboarding sprint first, and boosted 30-day activation by 24% before delivering reporting in Q4 (Result).'
+                }
+            ],
+            'Data Analyst': [
+                {
+                    type: 'Analytical Impact • STAR',
+                    q: 'Describe a time your data analysis uncovered an unexpected insight that directly changed a business decision.',
+                    draft: 'While investigating a dip in trial-to-paid conversion, I segmented users by feature adoption in SQL and discovered users who invited at least 2 teammates within 48 hours converted 3.5x higher. I partnered with Growth to add a team-invite prompt during signup, increasing paid conversions by 18%.',
+                    sample: 'Trial conversions plateaued in Q2 (Situation). By running SQL cohort segmentation, I found users inviting 2+ teammates in 48 hours converted 3.5x higher. Partnering with Growth to surface team invites in onboarding lifted paid conversion by 18% ($650k ARR impact) (Result).'
+                }
+            ],
+            'UX Designer': [
+                {
+                    type: 'User Research & Iteration • STAR',
+                    q: 'Tell me about a design solution you championed that initially failed usability testing. How did you pivot?',
+                    draft: 'I designed a sleek multi-step AI workflow builder, but 6 of 8 usability participants got lost configuring triggers. I stripped out nested modals in favor of a single progressive-disclosure canvas, re-tested with 6 users, and saw task completion jump from 25% to 100% while cutting setup time in half.',
+                    sample: 'Our initial multi-modal workflow builder saw only a 25% completion rate in moderated testing (Situation). I redesigned it into a single progressive-disclosure canvas, raising task completion to 100% and cutting time-to-value by 52% post-launch (Result).'
+                }
+            ]
+        };
+
+        let currentQIndex = 0;
+
+        function loadInterviewQuestion(increment = false) {
+            const role = document.getElementById('interview-role-select').value;
+            const list = interviewBank[role] || interviewBank['Software Engineer'];
+            if (increment) {
+                currentQIndex = (currentQIndex + 1) % list.length;
+            } else {
+                currentQIndex = 0;
+            }
+            const item = list[currentQIndex];
+            document.getElementById('interview-q-type').textContent = item.type;
+            document.getElementById('interview-question-text').textContent = `"${item.q}"`;
+            document.getElementById('interview-sample-answer').textContent = `"${item.sample}"`;
+            document.getElementById('interview-answer-input').value = '';
+        }
+
+        function fillSampleInterviewAnswer() {
+            const role = document.getElementById('interview-role-select').value;
+            const list = interviewBank[role] || interviewBank['Software Engineer'];
+            const item = list[currentQIndex % list.length];
+            document.getElementById('interview-answer-input').value = item.draft;
+        }
+
+        function evaluateInterviewAnswer() {
+            const answer = document.getElementById('interview-answer-input').value.trim();
+            if (answer.length < 25) {
+                showToast('Please write a slightly more detailed response (at least 25 characters) for AI scoring.', 'warning');
+                return;
+            }
+
+            // Heuristic scoring for realistic interactive feedback
+            const hasNumbers = /\d+%|\$\d+|\d+x|\d+/.test(answer);
+            const wordCount = answer.split(/\s+/).length;
+            const hasActionVerbs = /(led|built|reduced|increased|designed|launched|analyzed|improved|created|patched)/i.test(answer);
+
+            const clarity = Math.min(97, Math.max(68, 72 + Math.min(20, Math.floor(wordCount / 3))));
+            const impact = hasNumbers ? Math.min(96, 86 + (wordCount > 35 ? 7 : 3)) : 64;
+            const star = (hasActionVerbs && wordCount > 30) ? 92 : 74;
+            const avg = Math.round((clarity + impact + star) / 3);
+
+            document.getElementById('score-clarity-val').textContent = `${clarity}/100`;
+            document.getElementById('score-clarity-bar').style.width = `${clarity}%`;
+
+            document.getElementById('score-impact-val').textContent = `${impact}/100`;
+            document.getElementById('score-impact-bar').style.width = `${impact}%`;
+
+            document.getElementById('score-star-val').textContent = `${star}/100`;
+            document.getElementById('score-star-bar').style.width = `${star}%`;
+
+            const badge = document.getElementById('interview-overall-badge');
+            badge.textContent = `Overall: ${avg}/100`;
+            badge.className = avg >= 82
+                ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                : 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30';
+
+            const critique = hasNumbers
+                ? `Strong executive framing! You anchored your actions with concrete metrics and clear ownership. To elevate this from ${avg} to 98, briefly mention the broader cross-team takeaway or long-term system safeguard.`
+                : `Good narrative structure, but your answer lacks hard numbers. Recruiters look for quantifiable outcomes (e.g., "% latency reduction", "$ saved", or "conversion lift") to validate business impact.`;
+
+            document.getElementById('interview-critique-text').textContent = critique;
+            showToast('AI Interview evaluation updated!', 'success');
+        }
+
+        // --- 7. ROLE & SALARY EXPLORER DATA & FILTERING ---
+        const careerRolesData = [
+            {
+                title: 'AI Solutions Architect',
+                category: 'ai',
+                salary: '$175k – $235k',
+                growth: '+42% YoY',
+                badge: 'Explosive Demand',
+                badgeColor: 'emerald',
+                skills: ['LLM Orchestration', 'RAG Systems', 'Python', 'Cloud Infra']
+            },
+            {
+                title: 'Senior Full-Stack Engineer',
+                category: 'engineering',
+                salary: '$155k – $205k',
+                growth: '+24% YoY',
+                badge: 'High Resilience',
+                badgeColor: 'indigo',
+                skills: ['TypeScript', 'React / Next.js', 'Node.js', 'PostgreSQL']
+            },
+            {
+                title: 'AI Product Manager',
+                category: 'product',
+                salary: '$165k – $220k',
+                growth: '+36% YoY',
+                badge: 'Top Paying',
+                badgeColor: 'violet',
+                skills: ['AI Evals', 'Product Strategy', 'SQL', 'User Discovery']
+            },
+            {
+                title: 'Staff Data Scientist',
+                category: 'ai',
+                salary: '$170k – $225k',
+                growth: '+31% YoY',
+                badge: 'High Demand',
+                badgeColor: 'emerald',
+                skills: ['Machine Learning', 'Causal Inference', 'PyTorch', 'Experimentation']
+            },
+            {
+                title: 'Cloud Security & DevSecOps Lead',
+                category: 'engineering',
+                salary: '$160k – $210k',
+                growth: '+29% YoY',
+                badge: 'Mission Critical',
+                badgeColor: 'indigo',
+                skills: ['Kubernetes', 'Zero Trust', 'Terraform', 'Threat Modeling']
+            },
+            {
+                title: 'Lead AI Product Designer',
+                category: 'product',
+                salary: '$148k – $192k',
+                growth: '+27% YoY',
+                badge: 'Emerging Niche',
+                badgeColor: 'violet',
+                skills: ['Conversational UX', 'Design Systems', 'Prototyping', 'User Research']
+            }
+        ];
+
+        function renderCareers(filter = 'all') {
+            const grid = document.getElementById('careers-grid');
+            const filtered = filter === 'all' ? careerRolesData : careerRolesData.filter(c => c.category === filter);
+
+            const badgeStyles = {
+                emerald: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+                indigo: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+                violet: 'bg-violet-500/15 text-violet-300 border-violet-500/30'
+            };
+
+            grid.innerHTML = filtered.map(role => `
+                <div class="glass-card rounded-3xl p-6 border border-slate-800 hover:border-indigo-500/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeStyles[role.badgeColor]}">${role.badge}</span>
+                            <span class="text-xs font-bold text-emerald-400 flex items-center gap-1">
+                                <i class="fa-solid fa-arrow-trend-up"></i> ${role.growth}
+                            </span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">${role.title}</h3>
+                        <div class="mt-2 text-2xl font-display font-extrabold text-white">${role.salary} <span class="text-xs font-normal text-slate-400">/ yr</span></div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-800/80">
+                            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Core Required Skills</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${role.skills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 text-xs">${s}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="launchRoadmapForRole('${role.title}')" class="mt-6 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-semibold border border-slate-700 hover:border-indigo-500 transition-all flex items-center justify-center gap-2">
+                        <span>Build Roadmap for This Role</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterCareers(category, btnEl) {
+            document.querySelectorAll('.career-filter-btn').forEach(btn => {
+                btn.className = 'career-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800';
+            });
+            btnEl.className = 'career-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-md';
+            renderCareers(category);
+        }
+
+        function launchRoadmapForRole(roleTitle) {
+            document.getElementById('rm-target').value = roleTitle;
+            scrollToSuite('roadmap');
+            generateRoadmap();
+        }
+
+        // --- 8. NEWSLETTER SUBMISSION ---
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            if (emailInput.value.trim()) {
+                showToast(`Subscribed ${emailInput.value} to the Weekly AI Career Digest!`, 'success');
+                emailInput.value = '';
+            }
+        });
+
+        // --- INITIALIZE DEFAULT STATES ON LOAD ---
+        window.addEventListener('DOMContentLoaded', () => {
+            generateRoadmap();
+            loadSampleResumeData();
+            renderCareers('all');
+        });
+    </script>
+</body>
+</html>
